@@ -1,0 +1,23 @@
+﻿Name                    Stmts   Miss  Cover   Missing
+-----------------------------------------------------
+habits\__init__.py          0      0   100%
+habits\admin.py             0      0   100%
+habits\apps.py              3      0   100%
+habits\models.py           20      1    95%   60
+habits\paginators.py        5      0   100%
+habits\permissions.py       7      0   100%
+habits\serializers.py      16      0   100%
+habits\services.py         19      5    74%   15-16, 29-31
+habits\tasks.py            29      5    83%   25-27, 31, 35
+habits\urls.py              5      0   100%
+habits\validators.py       20      0   100%
+habits\views.py            40      1    98%   25
+users\__init__.py           0      0   100%
+users\admin.py              0      0   100%
+users\apps.py               3      0   100%
+users\models.py            14      1    93%   33
+users\serializers.py       14      0   100%
+users\urls.py               7      0   100%
+users\views.py              7      0   100%
+-----------------------------------------------------
+TOTAL                     209     13    94%

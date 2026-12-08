@@ -20,15 +20,11 @@ class HabitValidator:
 
         # 1. Исключить одновременный выбор связанной привычки и вознаграждения
         if related_habit and reward:
-            raise ValidationError(
-                "Нельзя одновременно указывать связанную привычку и вознаграждение."
-            )
+            raise ValidationError("Нельзя одновременно указывать связанную привычку и вознаграждение.")
 
         # 2. Время выполнения должно быть не больше 120 секунд
         if duration is not None and duration > 120:
-            raise ValidationError(
-                {"duration": "Время выполнения привычки не может превышать 120 секунд."}
-            )
+            raise ValidationError({"duration": "Время выполнения привычки не может превышать 120 секунд."})
 
         # 3. В связанные привычки могут попадать только приятные привычки
         if related_habit and not related_habit.is_pleasant:
@@ -38,12 +34,8 @@ class HabitValidator:
 
         # 4. У приятной привычки не может быть вознаграждения или связанной привычки
         if is_pleasant and (reward or related_habit):
-            raise ValidationError(
-                "У приятной привычки не может быть вознаграждения или связанной привычки."
-            )
+            raise ValidationError("У приятной привычки не может быть вознаграждения или связанной привычки.")
 
         # 5. Нельзя выполнять привычку реже, чем 1 раз в 7 дней (и чаще 1 раза в день)
         if periodicity is not None and (periodicity < 1 or periodicity > 7):
-            raise ValidationError(
-                {"periodicity": "Периодичность выполнения должна быть от 1 до 7 дней."}
-            )
+            raise ValidationError({"periodicity": "Периодичность выполнения должна быть от 1 до 7 дней."})
